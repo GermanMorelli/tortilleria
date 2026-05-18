@@ -28,6 +28,12 @@ public class ReporteIncidenteController {
                     "Indique el motivo del faltante y el acceso de administrador.");
             return;
         }
+        String password = txtAcceso.getText().trim();
+        if (!password.equals("123")) {
+            mostrar(Alert.AlertType.ERROR, "Acceso Denegado",
+                    "Contraseña incorrecta. El corte no fue autorizado.");
+            return;
+        }
         navegador.async(
                 mediador::finalizarCorte,
                 ok -> {

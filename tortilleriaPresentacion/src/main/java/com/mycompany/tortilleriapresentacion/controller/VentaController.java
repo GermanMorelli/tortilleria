@@ -22,12 +22,16 @@ public class VentaController {
 
     @FXML private TextField txtKilosTortilla;
     @FXML private TextField txtKilosMasa;
+    @FXML private TextField txtPesosTortilla;
+    @FXML private TextField txtPesosMasa;
     @FXML private TableView<DetalleVentaDTO> tablaCarrito;
     @FXML private TableColumn<DetalleVentaDTO, String> colProducto;
     @FXML private TableColumn<DetalleVentaDTO, String> colTipo;
     @FXML private TableColumn<DetalleVentaDTO, Number> colKilos;
+    @FXML private TableColumn<DetalleVentaDTO, String> colPrecioKg;
     @FXML private TableColumn<DetalleVentaDTO, String> colSubtotal;
     @FXML private Label lblTotal;
+    @FXML private Label lblPrecioKg;
 
     private final ObservableList<DetalleVentaDTO> filas = FXCollections.observableArrayList();
 
@@ -41,9 +45,15 @@ public class VentaController {
         colProducto.setCellValueFactory(new PropertyValueFactory<>("nombreProducto"));
         colTipo.setCellValueFactory(new PropertyValueFactory<>("tipoProducto"));
         colKilos.setCellValueFactory(new PropertyValueFactory<>("cantidadKilos"));
+        colPrecioKg.setCellValueFactory(d -> {
+            double kilos = d.getValue().getCantidadKilos();
+            double precioKg = (kilos > 0) ? (d.getValue().getSubtotal() / kilos) : 0;
+            return new SimpleStringProperty(String.format("$%.2f", precioKg));
+        });
         colSubtotal.setCellValueFactory(d ->
                 new SimpleStringProperty(String.format("$%.2f", d.getValue().getSubtotal())));
         tablaCarrito.setItems(filas);
+        lblPrecioKg.setText(String.format("Precio: $%.2f / Kg", mediador.getPrecioPorKg()));
         actualizarTabla();
     }
 
@@ -57,6 +67,16 @@ public class VentaController {
         agregar(txtKilosMasa, "Masa Blanca", "Masa", "Masa");
     }
 
+    @FXML
+    private void onAgregarTortillaPorMonto() {
+        agregarPorMonto(txtPesosTortilla, "Tortilla de Maíz", "Tortilla", "Tortilla");
+    }
+
+    @FXML
+    private void onAgregarMasaPorMonto() {
+        agregarPorMonto(txtPesosMasa, "Masa Blanca", "Masa", "Masa");
+    }
+
     private void agregar(TextField campo, String nombre, String tipo, String etiqueta) {
         try {
             double kilos = Double.parseDouble(campo.getText().trim());
@@ -64,6 +84,16 @@ public class VentaController {
             actualizarTabla();
         } catch (NumberFormatException ex) {
             error("Ingrese una cantidad válida para " + etiqueta + ".");
+        }
+    }
+
+    private void agregarPorMonto(TextField campo, String nombre, String tipo, String etiqueta) {
+        try {
+            double monto = Double.parseDouble(campo.getText().trim());
+            mediador.agregarProductoPorMonto(nombre, tipo, monto);
+            actualizarTabla();
+        } catch (NumberFormatException ex) {
+            error("Ingrese un monto válido en pesos para " + etiqueta + ".");
         }
     }
 
@@ -77,7 +107,7 @@ public class VentaController {
             a.showAndWait();
             return;
         }
-        navegador.mostrarMetodoPago();
+        navegador.mostrarSeleccionMetodoPago();
     }
 
     @FXML private void onCancelarVentas() { navegador.mostrarCancelacion(); }

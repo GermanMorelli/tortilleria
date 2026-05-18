@@ -31,6 +31,22 @@ public class ControlPresentacionVenta {
         totalActual += subtotal;
     }
 
+    /** Precio por kilo vigente (única fuente de verdad: la lógica de negocio). */
+    public double getPrecioPorKg() {
+        return fachada.calcularTotal(1.0);
+    }
+
+    /**
+     * Agrega producto a partir de un monto en pesos (estilo tortillería:
+     * "deme $15 de tortilla"). Convierte el monto a kilos según el precio
+     * vigente y registra el detalle en el carrito.
+     */
+    public void agregarProductoPorMonto(String nombre, String tipoProducto, double monto) {
+        double precioKg = getPrecioPorKg();
+        double kilos = (precioKg > 0) ? (monto / precioKg) : 0;
+        agregarProducto(nombre, tipoProducto, kilos);
+    }
+
     public double getTotalActual() {
         return totalActual;
     }

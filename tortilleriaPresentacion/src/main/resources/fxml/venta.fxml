@@ -29,15 +29,28 @@
         <VBox spacing="14" styleClass="card" prefWidth="270">
             <BorderPane.margin><Insets top="0" right="0" bottom="0" left="16"/></BorderPane.margin>
             <Label text="Catálogo" styleClass="section-title"/>
+            <Label fx:id="lblPrecioKg" text="Precio: $0.00 / Kg"/>
+            <Label text="Por kilos:" styleClass="section-title"/>
             <HBox spacing="8" alignment="CENTER_LEFT">
                 <Label text="Tortilla (Kg):"/>
-                <TextField fx:id="txtKilosTortilla" text="1" prefWidth="60"/>
+                <TextField fx:id="txtKilosTortilla" prefWidth="60"/>
                 <Button text="+ Agregar" styleClass="button,btn-primary" onAction="#onAgregarTortilla"/>
             </HBox>
             <HBox spacing="8" alignment="CENTER_LEFT">
                 <Label text="Masa (Kg):"/>
-                <TextField fx:id="txtKilosMasa" text="1" prefWidth="60"/>
+                <TextField fx:id="txtKilosMasa" prefWidth="60"/>
                 <Button text="+ Agregar" styleClass="button,btn-primary" onAction="#onAgregarMasa"/>
+            </HBox>
+            <Label text="Por monto ($):" styleClass="section-title"/>
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Label text="Tortilla ($):"/>
+                <TextField fx:id="txtPesosTortilla" prefWidth="60"/>
+                <Button text="+ Agregar" styleClass="button,btn-primary" onAction="#onAgregarTortillaPorMonto"/>
+            </HBox>
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Label text="Masa ($):"/>
+                <TextField fx:id="txtPesosMasa" prefWidth="60"/>
+                <Button text="+ Agregar" styleClass="button,btn-primary" onAction="#onAgregarMasaPorMonto"/>
             </HBox>
         </VBox>
     </left>
@@ -50,8 +63,9 @@
                 <columns>
                     <TableColumn fx:id="colProducto" text="Producto" prefWidth="240"/>
                     <TableColumn fx:id="colTipo" text="Tipo" prefWidth="120"/>
-                    <TableColumn fx:id="colKilos" text="Kilos" prefWidth="100"/>
-                    <TableColumn fx:id="colSubtotal" text="Subtotal" prefWidth="120"/>
+                    <TableColumn fx:id="colKilos" text="Kilos" prefWidth="90"/>
+                    <TableColumn fx:id="colPrecioKg" text="Precio/Kg" prefWidth="100"/>
+                    <TableColumn fx:id="colSubtotal" text="Subtotal" prefWidth="110"/>
                 </columns>
             </TableView>
         </VBox>

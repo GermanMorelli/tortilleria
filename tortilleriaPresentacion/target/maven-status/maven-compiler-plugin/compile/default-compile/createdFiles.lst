@@ -20,4 +20,5 @@ com\mycompany\tortilleriapresentacion\controller\ConfigReporteController.class
 com\mycompany\tortilleriapresentacion\controller\VentaController.class
 com\mycompany\tortilleriapresentacion\ControlPresentacionVenta$ResultadoCobro.class
 com\mycompany\tortilleriapresentacion\app\Navegador.class
+com\mycompany\tortilleriapresentacion\controller\SeleccionMetodoPagoController.class
 com\mycompany\tortilleriapresentacion\controller\ResultadosPeriodoController.class

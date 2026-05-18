@@ -55,7 +55,7 @@ public class MetodoPagoController {
 
     @FXML
     private void onVolver() {
-        navegador.mostrarVenta();
+        navegador.mostrarSeleccionMetodoPago();
     }
 
     private void mostrar(Alert.AlertType tipo, String titulo, String msg) {

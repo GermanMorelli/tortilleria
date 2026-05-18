@@ -11,6 +11,7 @@ import com.mycompany.tortilleriapresentacion.controller.MetodoPagoController;
 import com.mycompany.tortilleriapresentacion.controller.PedidoController;
 import com.mycompany.tortilleriapresentacion.controller.ReporteIncidenteController;
 import com.mycompany.tortilleriapresentacion.controller.RevisionCorteController;
+import com.mycompany.tortilleriapresentacion.controller.SeleccionMetodoPagoController;
 import com.mycompany.tortilleriapresentacion.controller.TicketCancelacionController;
 import com.mycompany.tortilleriapresentacion.controller.TicketController;
 import com.mycompany.tortilleriapresentacion.controller.ConfigReporteController;
@@ -68,8 +69,13 @@ public class Navegador {
         cambiar("/fxml/venta.fxml", new VentaController(this), "Punto de Venta - Tortillería");
     }
 
+    public void mostrarSeleccionMetodoPago() {
+        cambiar("/fxml/seleccionMetodoPago.fxml",
+                new SeleccionMetodoPagoController(this), "Método de Pago");
+    }
+
     public void mostrarMetodoPago() {
-        cambiar("/fxml/metodoPago.fxml", new MetodoPagoController(this), "Método de Pago");
+        cambiar("/fxml/metodoPago.fxml", new MetodoPagoController(this), "Cobro en Efectivo");
     }
 
     public void mostrarTicket(double kilos, double precioKg, double total) {
