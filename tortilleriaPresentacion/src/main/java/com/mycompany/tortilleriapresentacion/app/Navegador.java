@@ -8,6 +8,7 @@ import com.mycompany.tortilleriapresentacion.controller.CierrePrincipalControlle
 import com.mycompany.tortilleriapresentacion.controller.ConteoEfectivoController;
 import com.mycompany.tortilleriapresentacion.controller.LoginController;
 import com.mycompany.tortilleriapresentacion.controller.MetodoPagoController;
+import com.mycompany.tortilleriapresentacion.controller.PagoTarjetaController;
 import com.mycompany.tortilleriapresentacion.controller.PedidoController;
 import com.mycompany.tortilleriapresentacion.controller.ReporteIncidenteController;
 import com.mycompany.tortilleriapresentacion.controller.RevisionCorteController;
@@ -76,6 +77,11 @@ public class Navegador {
 
     public void mostrarMetodoPago() {
         cambiar("/fxml/metodoPago.fxml", new MetodoPagoController(this), "Cobro en Efectivo");
+    }
+
+    public void mostrarPagoTarjeta(String metodoPago, String etiqueta) {
+        cambiar("/fxml/pagoTarjeta.fxml",
+                new PagoTarjetaController(this, metodoPago, etiqueta), "Pago con Tarjeta");
     }
 
     public void mostrarTicket(double kilos, double precioKg, double total) {

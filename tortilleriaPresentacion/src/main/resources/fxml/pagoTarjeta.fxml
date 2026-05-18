@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.geometry.Insets?>
+
+<StackPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1"
+           prefWidth="460" prefHeight="460" styleClass="content-pad">
+    <VBox spacing="12" styleClass="card" maxWidth="380" maxHeight="420">
+        <Label fx:id="lblTitulo" text="Pago con Tarjeta" styleClass="screen-title"/>
+        <Label fx:id="lblTotal" text="Total a cobrar: $0.00" styleClass="section-title"/>
+
+        <Label text="Número de tarjeta:"/>
+        <TextField fx:id="txtNumero" promptText="1234 5678 9012 3456" maxWidth="Infinity"/>
+
+        <Label text="Titular de la tarjeta:"/>
+        <TextField fx:id="txtTitular" promptText="Como aparece en la tarjeta" maxWidth="Infinity"/>
+
+        <HBox spacing="12">
+            <VBox spacing="6" HBox.hgrow="ALWAYS">
+                <Label text="Vencimiento (MM/AA):"/>
+                <TextField fx:id="txtVencimiento" promptText="MM/AA" maxWidth="Infinity"/>
+            </VBox>
+            <VBox spacing="6">
+                <Label text="CVV:"/>
+                <PasswordField fx:id="txtCvv" promptText="123" prefWidth="90"/>
+            </VBox>
+        </HBox>
+
+        <HBox spacing="12">
+            <Button text="Volver" styleClass="button,btn-neutral" onAction="#onVolver"/>
+            <Button text="Pagar" styleClass="button,btn-success" onAction="#onPagar"/>
+            <padding><Insets top="8"/></padding>
+        </HBox>
+    </VBox>
+</StackPane>
