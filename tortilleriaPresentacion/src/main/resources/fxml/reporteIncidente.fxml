@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.geometry.Insets?>
+
+<StackPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1"
+           prefWidth="460" prefHeight="420" styleClass="content-pad">
+    <VBox spacing="10" styleClass="card" maxWidth="400" maxHeight="360">
+        <Label text="Reporte de Incidente" styleClass="screen-title"/>
+        <Label text="Autorización de administrador requerida (faltante de efectivo)."
+               styleClass="muted"/>
+        <Label text="Motivo del faltante"/>
+        <TextArea fx:id="txtMotivo" prefRowCount="3" wrapText="true" maxWidth="Infinity"/>
+        <Label text="Acceso de administrador"/>
+        <TextField fx:id="txtAcceso" promptText="Código de administrador" maxWidth="Infinity"/>
+        <HBox spacing="12">
+            <Button text="Volver" styleClass="button,btn-neutral" onAction="#onVolver"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Autorizar y Cerrar" styleClass="button,btn-danger" onAction="#onAutorizar"/>
+            <padding><Insets top="8"/></padding>
+        </HBox>
+    </VBox>
+</StackPane>

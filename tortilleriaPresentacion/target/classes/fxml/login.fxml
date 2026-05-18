@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Button?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1"
+            prefWidth="460" prefHeight="340">
+    <top>
+        <VBox styleClass="brand-header" spacing="4">
+            <Label text="Tortillería" styleClass="app-title"/>
+            <Label text="Sistema de Punto de Venta" styleClass="app-subtitle"/>
+        </VBox>
+    </top>
+    <center>
+        <StackPane styleClass="content-pad">
+            <Button text="Iniciar sesión" styleClass="button,btn-primary"
+                    onAction="#onIniciarSesion"/>
+        </StackPane>
+    </center>
+</BorderPane>

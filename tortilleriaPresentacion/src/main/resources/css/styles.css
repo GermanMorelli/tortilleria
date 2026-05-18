@@ -1,0 +1,105 @@
+/*
+ * Tema central de la Tortillería (JavaFX) — reemplaza ui/UITheme.java (Swing).
+ * Paleta cálida "maíz / comal". Todas las vistas FXML enlazan esta hoja.
+ */
+
+.root {
+    -bg:          #FAF6EF;
+    -surface:     #FFFFFF;
+    -ink:         #211C18;
+    -muted:       #8A7F72;
+    -primary:     #C2701C;
+    -primary-hi:  #D9863A;
+    -success:     #2E7D32;
+    -success-hi:  #3C9B41;
+    -danger:      #C0392B;
+    -danger-hi:   #D64A3B;
+    -neutral:     #F0E9DD;
+    -neutral-hi:  #E6DCC9;
+    -line:        #E3D9C8;
+    -sel-soft:    #F6E4CC;
+
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 15px;
+    -fx-background-color: -bg;
+}
+
+.label { -fx-text-fill: -ink; }
+.muted { -fx-text-fill: -muted; }
+
+/* ---- Jerarquía de títulos ---------------------------------------------- */
+.app-title    { -fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: white; }
+.app-subtitle { -fx-font-size: 14px; -fx-text-fill: -sel-soft; }
+.screen-title { -fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: -primary; -fx-padding: 0 0 6 0; }
+.section-title{ -fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: -primary; }
+.total-label  { -fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: -success; }
+
+/* ---- Cabecera de marca ------------------------------------------------- */
+.brand-header {
+    -fx-background-color: -primary;
+    -fx-padding: 28 32 28 32;
+}
+
+/* ---- Tarjeta / sección ------------------------------------------------- */
+.card {
+    -fx-background-color: -surface;
+    -fx-background-radius: 12;
+    -fx-border-color: -line;
+    -fx-border-radius: 12;
+    -fx-padding: 16 18 16 18;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 12, 0.0, 0, 3);
+}
+
+.content-pad { -fx-padding: 16 18 16 18; }
+
+/* ---- Botones por categoría semántica ----------------------------------- */
+.button {
+    -fx-background-radius: 16;
+    -fx-padding: 9 20 9 20;
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-cursor: hand;
+    -fx-text-fill: white;
+}
+.btn-primary  { -fx-background-color: -primary; }
+.btn-primary:hover  { -fx-background-color: -primary-hi; }
+.btn-success  { -fx-background-color: -success; }
+.btn-success:hover  { -fx-background-color: -success-hi; }
+.btn-danger   { -fx-background-color: -danger; }
+.btn-danger:hover   { -fx-background-color: -danger-hi; }
+.btn-neutral  { -fx-background-color: -neutral; -fx-text-fill: -ink; }
+.btn-neutral:hover  { -fx-background-color: -neutral-hi; }
+
+/* ---- Campos de texto / combos ------------------------------------------ */
+.text-field, .combo-box {
+    -fx-background-radius: 10;
+    -fx-border-color: -line;
+    -fx-border-radius: 10;
+    -fx-padding: 7 11 7 11;
+}
+.text-field:focused { -fx-border-color: -primary; }
+
+/* ---- Tablas ------------------------------------------------------------ */
+.table-view {
+    -fx-background-color: -surface;
+    -fx-border-color: -line;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+}
+.table-view .column-header,
+.table-view .column-header .label {
+    -fx-background-color: -primary;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+}
+.table-view .column-header-background .filler { -fx-background-color: -primary; }
+.table-row-cell { -fx-cell-size: 30px; }
+.table-row-cell:odd  { -fx-background-color: derive(-bg, 60%); }
+.table-row-cell:selected { -fx-background-color: -sel-soft; -fx-text-fill: -ink; }
+
+/* ---- Ticket ------------------------------------------------------------ */
+.ticket-card { -fx-background-color: -surface; -fx-padding: 24 32 24 32; }
+.ticket-title { -fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: -ink; }
+.ticket-total { -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: -success; }
+.separator .line { -fx-border-color: -line; }

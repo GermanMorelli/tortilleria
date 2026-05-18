@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.geometry.Insets?>
+
+<StackPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1"
+           prefWidth="460" prefHeight="380" styleClass="content-pad">
+    <VBox spacing="12" styleClass="card" maxWidth="400" maxHeight="320">
+        <Label text="Pedido a Domicilio" styleClass="screen-title"/>
+        <Label text="Precio por unidad: $ 20.00" styleClass="muted"/>
+        <Label text="Producto"/>
+        <TextField fx:id="txtProducto" promptText="Ej. Tortilla de Maíz" maxWidth="Infinity"/>
+        <Label text="Cantidad"/>
+        <TextField fx:id="txtCantidad" promptText="Ej. 3" maxWidth="Infinity"/>
+        <Label text="Dirección"/>
+        <TextField fx:id="txtDireccion" promptText="Calle, número, colonia" maxWidth="Infinity"/>
+        <HBox spacing="12">
+            <Button text="Volver" styleClass="button,btn-neutral" onAction="#onVolver"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Confirmar Pedido" styleClass="button,btn-success" onAction="#onConfirmar"/>
+            <padding><Insets top="8"/></padding>
+        </HBox>
+    </VBox>
+</StackPane>

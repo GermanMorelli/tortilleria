@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1"
+            prefWidth="900" prefHeight="580">
+    <top>
+        <VBox spacing="8" styleClass="content-pad">
+            <Label text="Punto de Venta" styleClass="screen-title"/>
+            <HBox spacing="12">
+                <Button text="Cancelar Venta" styleClass="button,btn-danger" onAction="#onCancelarVentas"/>
+                <Button text="Reportes" styleClass="button,btn-primary" onAction="#onReportes"/>
+                <Button text="Cierre de Caja" styleClass="button,btn-primary" onAction="#onCierreCaja"/>
+                <Button text="Pedido a Domicilio" styleClass="button,btn-primary" onAction="#onPedidoDomicilio"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <left>
+        <VBox spacing="14" styleClass="card" prefWidth="270">
+            <BorderPane.margin><Insets top="0" right="0" bottom="0" left="16"/></BorderPane.margin>
+            <Label text="Catálogo" styleClass="section-title"/>
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Label text="Tortilla (Kg):"/>
+                <TextField fx:id="txtKilosTortilla" text="1" prefWidth="60"/>
+                <Button text="+ Agregar" styleClass="button,btn-primary" onAction="#onAgregarTortilla"/>
+            </HBox>
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Label text="Masa (Kg):"/>
+                <TextField fx:id="txtKilosMasa" text="1" prefWidth="60"/>
+                <Button text="+ Agregar" styleClass="button,btn-primary" onAction="#onAgregarMasa"/>
+            </HBox>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox spacing="10" styleClass="card">
+            <BorderPane.margin><Insets top="0" right="16" bottom="0" left="16"/></BorderPane.margin>
+            <Label text="Carrito de Compras" styleClass="section-title"/>
+            <TableView fx:id="tablaCarrito" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colProducto" text="Producto" prefWidth="240"/>
+                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="120"/>
+                    <TableColumn fx:id="colKilos" text="Kilos" prefWidth="100"/>
+                    <TableColumn fx:id="colSubtotal" text="Subtotal" prefWidth="120"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox spacing="20" alignment="CENTER_RIGHT" styleClass="content-pad">
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="lblTotal" text="Total: $0.00" styleClass="total-label"/>
+            <Button text="Procesar Pago" styleClass="button,btn-success" onAction="#onCobrar"/>
+        </HBox>
+    </bottom>
+</BorderPane>

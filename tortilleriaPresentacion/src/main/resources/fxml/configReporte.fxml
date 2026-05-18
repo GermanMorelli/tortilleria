@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.geometry.Insets?>
+
+<StackPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1"
+           prefWidth="460" prefHeight="360" styleClass="content-pad">
+    <VBox spacing="14" styleClass="card" maxWidth="400" maxHeight="300">
+        <Label text="Reportes" styleClass="screen-title"/>
+        <Label text="Seleccione el periodo a consultar:" styleClass="muted"/>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Desde:"/>
+            <DatePicker fx:id="dpInicio"/>
+            <Label text="Hasta:"/>
+            <DatePicker fx:id="dpFin"/>
+        </HBox>
+        <HBox spacing="10">
+            <Button text="Hoy" styleClass="button,btn-neutral" onAction="#onHoy"/>
+            <Button text="Semana" styleClass="button,btn-neutral" onAction="#onSemana"/>
+            <Button text="Mes" styleClass="button,btn-neutral" onAction="#onMes"/>
+        </HBox>
+        <HBox spacing="12">
+            <Button text="Volver" styleClass="button,btn-neutral" onAction="#onVolver"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Generar Reporte" styleClass="button,btn-success" onAction="#onGenerar"/>
+            <padding><Insets top="8"/></padding>
+        </HBox>
+    </VBox>
+</StackPane>

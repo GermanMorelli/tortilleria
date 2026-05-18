@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.geometry.Insets?>
+
+<StackPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1"
+           prefWidth="420" prefHeight="440" styleClass="content-pad">
+    <VBox spacing="10" styleClass="card" maxWidth="360" maxHeight="380">
+        <Label text="Detalle de Venta" styleClass="screen-title"/>
+        <Label fx:id="lblFolio" styleClass="section-title"/>
+        <Label fx:id="lblFecha" styleClass="muted"/>
+        <Separator/>
+        <GridPane hgap="20" vgap="8">
+            <Label text="Cantidad:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <Label fx:id="lblKilos" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+            <Label text="Precio KG:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <Label fx:id="lblPrecio" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            <Label text="Método:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <Label fx:id="lblMetodo" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+            <Label text="TOTAL:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+            <Label fx:id="lblTotal" styleClass="ticket-total"
+                   GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+        </GridPane>
+        <Separator/>
+        <Region VBox.vgrow="ALWAYS"/>
+        <HBox spacing="12">
+            <Button text="Volver" styleClass="button,btn-neutral" onAction="#onVolver"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Cancelar Venta" styleClass="button,btn-danger" onAction="#onCancelarVenta"/>
+            <padding><Insets top="8"/></padding>
+        </HBox>
+    </VBox>
+</StackPane>
